@@ -1,0 +1,2 @@
+#!/bin/sh
+exec uv run python scripts/data_guard.py
