@@ -153,9 +153,19 @@ def _write_game(con, series_id, game, patch) -> None:
     _insert_many(con, "INSERT INTO weapon_state VALUES (?, ?, ?, ?, ?, ?, ?)", holders)
 
 
+INSERT_CHUNK = 400
+
+
 def _insert_many(con, sql: str, rows: list[list]) -> None:
-    if rows:
-        con.executemany(sql, rows)
+    """Insert with multi-row VALUES statements, which is much faster than one row at a time."""
+    if not rows:
+        return
+    head, tuple_sql = sql.rsplit("VALUES", 1)
+    tuple_sql = tuple_sql.strip()
+    for start in range(0, len(rows), INSERT_CHUNK):
+        chunk = rows[start : start + INSERT_CHUNK]
+        values = ", ".join(tuple_sql for _ in chunk)
+        con.execute(f"{head}VALUES {values}", [v for row in chunk for v in row])
 
 
 def _write_engagements(con, game) -> None:
