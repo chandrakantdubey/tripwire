@@ -68,7 +68,7 @@ export function Operator() {
       </div>
 
       <h2>Hand-offs</h2>
-      <RateStat label="Holder changed between consecutive Operator rounds" rate={data.handoff} />
+      <RateStat label="Holder changed between consecutive Operator rounds" rate={data.handoff} unit="round pairs" />
 
       <h2>Aggression by time window</h2>
       <p className="note">0 means the first engagement was at the team's spawn, 1 means at the opposing spawn.</p>

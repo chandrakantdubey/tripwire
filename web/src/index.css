@@ -52,9 +52,12 @@ label.inline { display: inline-flex; flex-direction: row; gap: 0.3rem; align-ite
 .ranked li.selected { border-color: var(--ink); }
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.6rem; }
 .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem; display: grid; gap: 0.15rem; }
-.stat-label { font-size: 0.85rem; color: var(--muted); text-transform: capitalize; }
+.stat-label { font-size: 0.85rem; color: var(--muted); }
 .stat-value { font-size: 1.6rem; font-weight: 700; }
 .stat-n, .stat-ci { font-size: 0.8rem; color: var(--muted); }
+.stat .chip { justify-self: start; }
+.filters .bar-row { grid-template-columns: 1fr auto; }
+.filters .bar-row .bar { grid-column: 1 / -1; grid-row: 2; }
 .bar-row, .gauge-row { display: grid; grid-template-columns: 110px 1fr 90px; gap: 0.5rem; align-items: center; font-size: 0.85rem; margin: 0.2rem 0; }
 .gauge-row { grid-template-columns: 140px 1fr 220px; }
 .bar, .gauge { display: block; height: 10px; background: #e4e7ec; border-radius: 5px; overflow: hidden; }

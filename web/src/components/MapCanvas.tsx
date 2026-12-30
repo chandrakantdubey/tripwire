@@ -77,7 +77,7 @@ export function MapCanvas({
       ctx.setLineDash([])
       ctx.fillStyle = '#475467'
       ctx.font = '10px system-ui'
-      ctx.fillText(spawn.side === 'attacker' ? 'A spawn' : 'D spawn', x + 12, y + 4)
+      if (size >= 300) ctx.fillText(spawn.side === 'attacker' ? 'Attacker spawn' : 'Defender spawn', x + 12, y + 4)
     }
     for (const m of markers) {
       const [x, y] = toCanvas(effective, view, m.cx, m.cy)

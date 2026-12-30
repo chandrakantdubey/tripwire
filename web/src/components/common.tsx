@@ -5,13 +5,13 @@ export function ConfidenceChip({ level }: { level: Confidence }) {
   return <span className={`chip chip-${level}`}>{level} confidence</span>
 }
 
-export function RateStat({ label, rate }: { label: string; rate: Rate }) {
+export function RateStat({ label, rate, unit = 'rounds' }: { label: string; rate: Rate; unit?: string }) {
   return (
     <div className="stat">
       <div className="stat-label">{label}</div>
       <div className="stat-value">{percent(rate.value)}</div>
       <div className="stat-n">
-        {rate.successes} of {rate.total} rounds
+        {rate.successes} of {rate.total} {unit}
       </div>
       <div className="stat-ci">
         95% interval {percent(rate.ci_low)} to {percent(rate.ci_high)}
