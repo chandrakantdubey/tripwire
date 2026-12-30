@@ -3,13 +3,25 @@ from pathlib import Path
 
 import duckdb
 
-from tripwire.catalog import Catalog
-from tripwire.etl.casts import build_casts, read_supplement
 from tripwire.etl.parser import ParsedSeries
 from tripwire.etl.round_type import classify_round
 from tripwire.etl.series_index import Series
 
 SCHEMA = Path(__file__).with_name("schema.sql")
+CAST_COLUMNS = (
+    "game_id",
+    "round_no",
+    "player_id",
+    "team_id",
+    "side",
+    "agent",
+    "ability",
+    "category",
+    "x",
+    "y",
+    "t_s",
+    "quality",
+)
 CHILD_TABLES = ("round_teams", "rounds", "players", "weapon_state", "casts", "engagements")
 
 
@@ -51,8 +63,7 @@ def write_series(
         for game in parsed.games:
             _write_game(con, series.series_id, game, patches.get(game.game_id))
             _write_engagements(con, game)
-        if series.supplement is not None:
-            _write_casts(con, series, parsed)
+        _write_casts(con, parsed)
         con.execute("COMMIT")
     except BaseException:
         con.execute("ROLLBACK")
@@ -165,28 +176,13 @@ def _write_engagements(con, game) -> None:
         )
 
 
-def _write_casts(con, series: Series, parsed: ParsedSeries) -> None:
-    games = {g.game_id: g for g in parsed.games}
-    rows, low_rate = build_casts(read_supplement(series.supplement), games, Catalog.load())
-    for gid, flag in low_rate.items():
+def _write_casts(con, parsed: ParsedSeries) -> None:
+    for gid, flag in parsed.low_rate.items():
         con.execute("UPDATE games SET low_rate = ? WHERE game_id = ?", [flag, gid])
+    if not parsed.casts:
+        return
     con.executemany(
         "INSERT INTO casts (game_id, round_no, player_id, team_id, side, agent, ability, category, "
         "x, y, t_s, quality) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [
-            [
-                r["game_id"],
-                r["round_no"],
-                r["player_id"],
-                r["team_id"],
-                r["side"],
-                r["agent"],
-                r["ability"],
-                r["x"],
-                r["y"],
-                r["t_s"],
-                r["quality"],
-            ]
-            for r in rows
-        ],
+        [[r[k] for k in CAST_COLUMNS] for r in parsed.casts],
     )

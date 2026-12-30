@@ -47,10 +47,12 @@ class Session:
     valid: bool = True
 
 
-@dataclass(frozen=True)
+@dataclass
 class ParsedSeries:
     series_id: str
     games: list[GameBuilder]
+    casts: list[dict[str, Any]] = field(default_factory=list)
+    low_rate: dict[str, bool] = field(default_factory=dict)
 
 
 def _round_no(round_id: str) -> int:
