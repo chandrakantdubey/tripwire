@@ -3,6 +3,7 @@ import csv
 import pytest
 
 from tripwire.config import data_dir
+from tripwire.etl.casts import read_supplement
 from tripwire.etl.parser import parse_series
 from tripwire.etl.series_index import team_series
 
@@ -57,4 +58,19 @@ def test_round_count_equals_total_score(parsed):
         if len([r for r in g.rounds.values() if r.live_start and r.winner_team_id])
         != sum(g.scores.values())
     ]
+    assert bad == []
+
+
+def test_supplement_counts_match_feed_ability_events(parsed):
+    series_by_id = {s.series_id: s for s in team_series("Cloud9") + team_series("Cloud9 GC")}
+    bad = []
+    for series in parsed:
+        in_grid: dict[str, int] = {}
+        for rec in read_supplement(series_by_id[series.series_id].supplement):
+            if rec["in_grid"] and rec["ability"] != "sky-smoke":
+                in_grid[rec["game_id"]] = in_grid.get(rec["game_id"], 0) + 1
+        for game in series.games:
+            fed = sum(n for ability, n in game.ability_events.items() if ability != "sky-smoke")
+            if in_grid.get(game.game_id, 0) != fed:
+                bad.append((game.game_id, in_grid.get(game.game_id, 0), fed))
     assert bad == []

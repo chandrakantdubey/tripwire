@@ -30,3 +30,7 @@ Holder per round is read from the inventory in the `round-ended-freezetime` full
 - Round type per team comes from team loadout value at live start. Rounds 1 and 13 are `pistol`. Below 8,000 is `eco`, below 19,000 is `force`, otherwise `full`. The cut-offs are in `tripwire/etl/round_type.py`.
 - Time in round is measured from the `round-ended-freezetime` event.
 - Check against `meta/games.csv` for the 28 Cloud9 series: game ids, maps, scores and round counts all match (`make data-test`).
+- The supplement is missing 114 of the feed's `sky-smoke` events (the Brimstone smoke) across 6 series. For every other ability the count of supplement rows equals the count of feed events in each game (checked by `make data-test`). Missing casts are not in the `casts` table.
+- Casts outside a live round (buy phase, between rounds) are dropped. Casts with `missing_both` quality are dropped. For `gap_exceeded` the frame nearest the cast is used.
+- A game is flagged `low_rate` when the median spacing between the movement samples around casts is above 600 ms.
+- Engagements are enemy damage and kill events inside a live round. Team damage is excluded.

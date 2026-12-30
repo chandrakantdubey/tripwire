@@ -3,12 +3,13 @@ from pathlib import Path
 
 import duckdb
 
+from tripwire.etl.casts import build_casts, read_supplement
 from tripwire.etl.parser import ParsedSeries
 from tripwire.etl.round_type import classify_round
 from tripwire.etl.series_index import Series
 
 SCHEMA = Path(__file__).with_name("schema.sql")
-CHILD_TABLES = ("round_teams", "rounds", "players", "weapon_state")
+CHILD_TABLES = ("round_teams", "rounds", "players", "weapon_state", "casts", "engagements")
 
 
 def connect(path: str | Path) -> duckdb.DuckDBPyConnection:
@@ -48,6 +49,9 @@ def write_series(
         )
         for game in parsed.games:
             _write_game(con, series.series_id, game, patches.get(game.game_id))
+            _write_engagements(con, game)
+        if series.supplement is not None:
+            _write_casts(con, series, parsed)
         con.execute("COMMIT")
     except BaseException:
         con.execute("ROLLBACK")
@@ -129,3 +133,57 @@ def _write_game(con, series_id, game, patch) -> None:
                     holder["has_operator"],
                 ],
             )
+
+
+def _write_engagements(con, game) -> None:
+    live = {r.round_no: r.live_start for r in game.rounds.values() if r.live_start}
+    for e in game.engagements:
+        start = live.get(e["round_no"])
+        if start is None or e["round_no"] not in game.rounds:
+            continue
+        ax, ay = e["attacker_pos"] or (None, None)
+        vx, vy = e["victim_pos"] or (None, None)
+        con.execute(
+            "INSERT INTO engagements VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            [
+                game.game_id,
+                e["round_no"],
+                (e["at"] - start).total_seconds(),
+                e["kind"],
+                e["attacker_id"],
+                e["victim_id"],
+                e["weapon"],
+                e["damage"],
+                ax,
+                ay,
+                vx,
+                vy,
+            ],
+        )
+
+
+def _write_casts(con, series: Series, parsed: ParsedSeries) -> None:
+    games = {g.game_id: g for g in parsed.games}
+    rows, low_rate = build_casts(read_supplement(series.supplement), games)
+    for gid, flag in low_rate.items():
+        con.execute("UPDATE games SET low_rate = ? WHERE game_id = ?", [flag, gid])
+    con.executemany(
+        "INSERT INTO casts (game_id, round_no, player_id, team_id, side, agent, ability, x, y, "
+        "t_s, quality) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [
+            [
+                r["game_id"],
+                r["round_no"],
+                r["player_id"],
+                r["team_id"],
+                r["side"],
+                r["agent"],
+                r["ability"],
+                r["x"],
+                r["y"],
+                r["t_s"],
+                r["quality"],
+            ]
+            for r in rows
+        ],
+    )

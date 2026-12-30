@@ -1,3 +1,4 @@
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -36,6 +37,8 @@ class GameBuilder:
     rounds: dict[int, RoundBuilder] = field(default_factory=dict)
     players: dict[str, dict[str, str]] = field(default_factory=dict)
     team_names: dict[str, str] = field(default_factory=dict)
+    engagements: list[dict[str, Any]] = field(default_factory=list)
+    ability_events: Counter[str] = field(default_factory=Counter)
 
 
 @dataclass
@@ -141,12 +144,58 @@ def _handle(
         rnd = _latest_round(game)
         if rnd and rnd.live_start and rnd.plant_at is None:
             rnd.plant_at = at
+    elif kind == "player-used-ability":
+        game.ability_events[event["target"]["id"]] += 1
+    elif kind in ("player-damaged-player", "player-killed-player"):
+        _record_engagement(game, event, at)
     elif kind == "team-won-round":
         rnd = _round(game, event["target"]["id"])
         rnd.winner_team_id = event["actor"]["id"]
     elif kind == "game-ended-round":
         _round(game, event["target"]["id"]).round_end = at
     return current
+
+
+def _position(state: dict[str, Any]) -> tuple[float, float] | None:
+    pos = (state.get("game") or {}).get("position")
+    return (pos["x"], pos["y"]) if pos else None
+
+
+def _weapon(event: dict[str, Any], killed: bool) -> str | None:
+    delta = (event["actor"].get("stateDelta") or {}).get("game") or {}
+    if killed:
+        kills = delta.get("weaponKills")
+        return next(iter(kills), None) if kills else None
+    sources = delta.get("damageDealtSources")
+    return sources[0]["source"]["name"] if sources else None
+
+
+def _damage(event: dict[str, Any]) -> int | None:
+    delta = (event["actor"].get("stateDelta") or {}).get("game") or {}
+    return delta.get("damageDealt")
+
+
+def _record_engagement(game: GameBuilder, event: dict[str, Any], at: datetime) -> None:
+    rnd = _latest_round(game)
+    if rnd is None or rnd.live_start is None or rnd.round_end is not None:
+        return
+    actor, target = event["actor"].get("state") or {}, event["target"].get("state") or {}
+    if not actor.get("teamId") or actor.get("teamId") == target.get("teamId"):
+        return
+    killed = event["type"] == "player-killed-player"
+    game.engagements.append(
+        {
+            "round_no": rnd.round_no,
+            "at": at,
+            "kind": "kill" if killed else "damage",
+            "attacker_id": event["actor"]["id"],
+            "victim_id": event["target"]["id"],
+            "weapon": _weapon(event, killed),
+            "damage": None if killed else _damage(event),
+            "attacker_pos": _position(actor),
+            "victim_pos": _position(target),
+        }
+    )
 
 
 def _round(game: GameBuilder, round_id: str) -> RoundBuilder:

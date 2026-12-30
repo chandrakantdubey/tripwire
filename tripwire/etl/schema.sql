@@ -68,3 +68,33 @@ CREATE TABLE IF NOT EXISTS weapon_state (
     has_operator BOOLEAN NOT NULL,
     PRIMARY KEY (game_id, round_no, player_id)
 );
+
+CREATE TABLE IF NOT EXISTS casts (
+    game_id VARCHAR NOT NULL,
+    round_no INTEGER NOT NULL,
+    player_id VARCHAR NOT NULL,
+    team_id VARCHAR NOT NULL,
+    side VARCHAR NOT NULL,
+    agent VARCHAR NOT NULL,
+    ability VARCHAR NOT NULL,
+    category VARCHAR,
+    x DOUBLE NOT NULL,
+    y DOUBLE NOT NULL,
+    t_s DOUBLE NOT NULL,
+    quality VARCHAR NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS engagements (
+    game_id VARCHAR NOT NULL,
+    round_no INTEGER NOT NULL,
+    t_s DOUBLE NOT NULL,
+    kind VARCHAR NOT NULL,
+    attacker_id VARCHAR NOT NULL,
+    victim_id VARCHAR NOT NULL,
+    weapon VARCHAR,
+    damage INTEGER,
+    attacker_x DOUBLE,
+    attacker_y DOUBLE,
+    victim_x DOUBLE,
+    victim_y DOUBLE
+);
