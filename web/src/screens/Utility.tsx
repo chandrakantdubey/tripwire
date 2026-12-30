@@ -3,8 +3,11 @@ import { MapCanvas } from '../components/MapCanvas'
 import { Counts, EmptyState, ErrorState, Loading, PrecisionBadge, RateStat } from '../components/common'
 import { useRemote } from '../hooks'
 import { useApp } from '../context'
+import type { UtilityZone } from '../types'
 import { percent } from '../format'
 import { WINDOWS } from '../windows'
+
+const TOP_POSITIONS = 8
 
 export function Utility() {
   const { api, selection, update, openEvidence } = useApp()
@@ -33,7 +36,39 @@ export function Utility() {
 
   const categories = meta.data?.headline_categories ?? ['placeable', 'recon', 'smoke', 'flash', 'stall']
   const data = usage.data
-  const markers = (data?.zones ?? []).map((z) => ({ zone: z.zone, cx: z.cx, cy: z.cy }))
+  const stated = (data?.zones ?? []).filter((z) => z.stated)
+  const shown = stated.slice(0, TOP_POSITIONS)
+  const rest = (data?.zones ?? []).filter((z) => !shown.includes(z))
+  const markers = shown.map((z) => ({ zone: z.zone, cx: z.cx, cy: z.cy }))
+
+  const renderZone = (z: UtilityZone) => (
+      <li key={z.zone} className={z.zone === zone ? 'selected' : ''}>
+        <button className="plain" onClick={() => setZone(z.zone)}>
+          Zone {z.zone}: {z.label}
+        </button>
+        {z.stated ? (
+          <RateStat label="Rounds with a cast here" rate={z.usage} />
+        ) : (
+          <p className="note">
+            Seen in {z.usage.successes} of {z.usage.total} rounds. Fewer than 8 rounds, so no percentage is stated.
+          </p>
+        )}
+        <button
+          onClick={() =>
+            openEvidence({
+              type: 'utility',
+              team_id: selection.team,
+              map: selection.map,
+              category: selection.category,
+              side: selection.side,
+              zone: z.zone,
+            })
+          }
+        >
+          Show rounds
+        </button>
+      </li>
+  )
 
   return (
     <section className="utility-layout" aria-labelledby="utility-title">
@@ -117,35 +152,16 @@ export function Utility() {
         <h2>Top positions</h2>
         {data && data.zones.length === 0 && <EmptyState message="No casts match these filters." />}
         <ol>
-          {(data?.zones ?? []).map((z) => (
-            <li key={z.zone} className={z.zone === zone ? 'selected' : ''}>
-              <button className="plain" onClick={() => setZone(z.zone)}>
-                Zone {z.zone}: {z.label}
-              </button>
-              {z.stated ? (
-                <RateStat label="Rounds with a cast here" rate={z.usage} />
-              ) : (
-                <p className="note">
-                  Seen in {z.usage.successes} of {z.usage.total} rounds. Fewer than 8 rounds, so no percentage is stated.
-                </p>
-              )}
-              <button
-                onClick={() =>
-                  openEvidence({
-                    type: 'utility',
-                    team_id: selection.team,
-                    map: selection.map,
-                    category: selection.category,
-                    side: selection.side,
-                    zone: z.zone,
-                  })
-                }
-              >
-                Show rounds
-              </button>
-            </li>
-          ))}
+          {shown.map(renderZone)}
         </ol>
+        {rest.length > 0 && (
+          <details>
+            <summary>{rest.length} more positions, most with fewer than 8 rounds</summary>
+            <ol>
+              {rest.map(renderZone)}
+            </ol>
+          </details>
+        )}
       </div>
     </section>
   )
