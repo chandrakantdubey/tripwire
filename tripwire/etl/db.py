@@ -125,13 +125,15 @@ def _write_game(con, series_id, game, patch) -> None:
             )
         for holder in rnd.holders:
             con.execute(
-                "INSERT INTO weapon_state VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO weapon_state VALUES (?, ?, ?, ?, ?, ?, ?)",
                 [
                     game.game_id,
                     rnd.round_no,
                     holder["player_id"],
                     holder["team_id"],
                     holder["has_operator"],
+                    holder["x"],
+                    holder["y"],
                 ],
             )
 
@@ -145,7 +147,7 @@ def _write_engagements(con, game) -> None:
         ax, ay = e["attacker_pos"] or (None, None)
         vx, vy = e["victim_pos"] or (None, None)
         con.execute(
-            "INSERT INTO engagements VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO engagements VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)",
             [
                 game.game_id,
                 e["round_no"],

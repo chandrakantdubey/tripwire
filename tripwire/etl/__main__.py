@@ -6,6 +6,7 @@ from tripwire.config import data_dir
 from tripwire.etl.db import connect, read_patches, write_series
 from tripwire.etl.parser import parse_series
 from tripwire.etl.series_index import team_series
+from tripwire.metrics.zone_build import build_zones
 
 DEFAULT_DB = Path("cache/tripwire.duckdb")
 
@@ -28,6 +29,7 @@ def cmd_load(args: argparse.Namespace) -> None:
     for i, s in enumerate(series, start=1):
         write_series(con, s, parse_series(s.series_id, s.feed), patches)
         print(f"[{i}/{len(series)}] {s.series_id} {s.event}", flush=True)
+    build_zones(con)
 
 
 def main() -> None:

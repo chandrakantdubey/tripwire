@@ -66,6 +66,8 @@ CREATE TABLE IF NOT EXISTS weapon_state (
     player_id VARCHAR NOT NULL,
     team_id VARCHAR NOT NULL,
     has_operator BOOLEAN NOT NULL,
+    start_x DOUBLE,
+    start_y DOUBLE,
     PRIMARY KEY (game_id, round_no, player_id)
 );
 
@@ -81,7 +83,8 @@ CREATE TABLE IF NOT EXISTS casts (
     x DOUBLE NOT NULL,
     y DOUBLE NOT NULL,
     t_s DOUBLE NOT NULL,
-    quality VARCHAR NOT NULL
+    quality VARCHAR NOT NULL,
+    zone INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS engagements (
@@ -96,5 +99,24 @@ CREATE TABLE IF NOT EXISTS engagements (
     attacker_x DOUBLE,
     attacker_y DOUBLE,
     victim_x DOUBLE,
-    victim_y DOUBLE
+    victim_y DOUBLE,
+    attacker_zone INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS zones (
+    map VARCHAR NOT NULL,
+    zone INTEGER NOT NULL,
+    cx DOUBLE NOT NULL,
+    cy DOUBLE NOT NULL,
+    weight INTEGER NOT NULL,
+    label VARCHAR NOT NULL,
+    PRIMARY KEY (map, zone)
+);
+
+CREATE TABLE IF NOT EXISTS spawns (
+    map VARCHAR NOT NULL,
+    side VARCHAR NOT NULL,
+    x DOUBLE NOT NULL,
+    y DOUBLE NOT NULL,
+    PRIMARY KEY (map, side)
 );

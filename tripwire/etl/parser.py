@@ -87,6 +87,8 @@ def _snapshot_live_start(game: GameBuilder, rnd: RoundBuilder, state: dict[str, 
                     "player_id": player["id"],
                     "team_id": team["id"],
                     "has_operator": any(i["id"] == OPERATOR for i in items),
+                    "x": (player.get("position") or {}).get("x"),
+                    "y": (player.get("position") or {}).get("y"),
                 }
             )
 

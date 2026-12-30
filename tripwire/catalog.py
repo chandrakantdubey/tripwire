@@ -44,3 +44,6 @@ class Catalog:
 
     def agents(self) -> list[str]:
         return sorted(self._entries)
+
+    def categories(self, agent: str) -> set[str]:
+        return {e["category"] for e in self._entries.get(agent, {}).values()}
