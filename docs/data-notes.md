@@ -23,3 +23,10 @@ Holder per round is read from the inventory in the `round-ended-freezetime` full
 - Ability events carry the caster position in `actor.state.game.position` for all 48,647 casts. The supplement is still preferred for precision.
 - Map bounds are in `games[].map.bounds`, in cm.
 - Agent ids are lowercase slugs such as `kay/o`.
+
+## Loader rules
+
+- Games rolled back by `series-!started-game`, unfinished games and feed sessions that end with `valid: false` are dropped.
+- Round type per team comes from team loadout value at live start. Rounds 1 and 13 are `pistol`. Below 8,000 is `eco`, below 19,000 is `force`, otherwise `full`. The cut-offs are in `tripwire/etl/round_type.py`.
+- Time in round is measured from the `round-ended-freezetime` event.
+- Check against `meta/games.csv` for the 28 Cloud9 series: game ids, maps, scores and round counts all match (`make data-test`).

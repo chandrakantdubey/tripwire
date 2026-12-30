@@ -2,7 +2,7 @@
 
 Opponent scouting for VALORANT. Pick an opponent and a map, and get the few habits Cloud9 can exploit, each with the rounds behind it and a suggested response.
 
-Status: foundation. Data loading, metrics, API and web app are in progress.
+Status: loader in progress. Metrics, API and web app are next.
 
 ## Requirements
 
@@ -26,6 +26,15 @@ make check
 ```
 
 `make check` runs the data guard, lint and tests. Tests that need the real data are marked `data` and run with `make data-test`.
+
+## Loading data
+
+```
+uv run python -m tripwire.etl list
+uv run python -m tripwire.etl load
+```
+
+`load` streams the Cloud9 series into `cache/tripwire.duckdb`, which is gitignored. Loading all 28 series takes about three minutes. Use `--team NAME` to load other teams.
 
 ## Data notice
 
