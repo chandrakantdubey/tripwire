@@ -12,6 +12,7 @@ MAX_CARDS = 5
 HEADLINE_CATEGORIES = ("placeable", "recon", "smoke", "flash", "stall")
 MIN_HEADLINE_ROUNDS = 10
 MIN_HEADLINE_RATE = 0.3
+MIN_OPERATOR_BUY_RATE = 0.2
 
 UTILITY_TEMPLATE = (
     "On {side} on {map}, {team} {phrase} from {zone} in {pct}% of rounds "
@@ -149,7 +150,7 @@ def operator_candidates(con, team_id: str, map_name: str, team: str) -> list[Can
     }
     out = []
     full = profile["buy_rate"]["full"]
-    if full["value"] and full["total"] >= MIN_HEADLINE_ROUNDS:
+    if (full["value"] or 0) >= MIN_OPERATOR_BUY_RATE and full["total"] >= MIN_HEADLINE_ROUNDS:
         out.append(
             Candidate(
                 "operator:buy",

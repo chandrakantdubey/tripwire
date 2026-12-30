@@ -4,6 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from tripwire.config import data_dir
+from tripwire.etl.coverage import markdown
 from tripwire.etl.db import connect, read_patches, write_series
 from tripwire.etl.load import load_series
 from tripwire.etl.series_index import Series, read_series
@@ -49,6 +50,10 @@ def cmd_zones(args: argparse.Namespace) -> None:
     print(con.execute("SELECT count(*) FROM zones").fetchone()[0], "zones")
 
 
+def cmd_coverage(args: argparse.Namespace) -> None:
+    print(markdown(connect(args.db)))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="tripwire.etl")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -61,11 +66,12 @@ def main() -> None:
             p.add_argument("--db", type=Path, default=DEFAULT_DB)
             p.add_argument("--workers", type=int, default=3)
             p.add_argument("--force", action="store_true")
-    zones = sub.add_parser("zones")
-    zones.add_argument("--db", type=Path, default=DEFAULT_DB)
-    zones.set_defaults(func=cmd_zones)
+    for name, fn in (("zones", cmd_zones), ("coverage", cmd_coverage)):
+        extra = sub.add_parser(name)
+        extra.add_argument("--db", type=Path, default=DEFAULT_DB)
+        extra.set_defaults(func=fn)
     args = parser.parse_args()
-    if args.command != "zones" and not args.team and not args.event:
+    if args.command in ("list", "load") and not args.team and not args.event:
         args.team = list(DEFAULT_TEAMS)
     args.func(args)
 
