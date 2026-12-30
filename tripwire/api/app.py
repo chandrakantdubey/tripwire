@@ -54,7 +54,7 @@ def create_app(db_path: Path | str | None = None) -> FastAPI:
             raise HTTPException(404, "unknown team")
 
     @app.get("/api/meta")
-    def meta(con: Db):
+    def meta(con: Db, request: Request):
         counts = {
             t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
             for t in ("series", "games", "rounds", "casts", "engagements")
@@ -63,6 +63,7 @@ def create_app(db_path: Path | str | None = None) -> FastAPI:
             "attribution": ATTRIBUTION,
             "categories": sorted(CATEGORIES),
             "headline_categories": list(HEADLINE_CATEGORIES),
+            "agents": request.app.state.catalog.agents(),
             "counts": counts,
             "n_rounds": counts["rounds"],
             "n_matches": counts["series"],

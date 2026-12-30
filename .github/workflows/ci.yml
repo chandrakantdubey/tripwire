@@ -9,5 +9,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
       - run: uv sync
+      - run: npm ci
+        working-directory: web
       - run: make check
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: make e2e

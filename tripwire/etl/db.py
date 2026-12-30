@@ -99,17 +99,20 @@ def _write_game(con, series_id, game, patch) -> None:
             game.winner_team_id,
         ],
     )
-    for player_id, p in game.players.items():
-        con.execute(
-            "INSERT INTO players VALUES (?, ?, ?, ?, ?)",
-            [game.game_id, player_id, p["name"], p["team_id"], p["agent"]],
-        )
+    _insert_many(
+        con,
+        "INSERT INTO players VALUES (?, ?, ?, ?, ?)",
+        [
+            [game.game_id, player_id, p["name"], p["team_id"], p["agent"]]
+            for player_id, p in game.players.items()
+        ],
+    )
+    rounds, teams, holders = [], [], []
     for rnd in game.rounds.values():
         if not (rnd.live_start and rnd.winner_team_id and rnd.teams):
             continue
         plant = (rnd.plant_at - rnd.live_start).total_seconds() if rnd.plant_at else None
-        con.execute(
-            "INSERT INTO rounds VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        rounds.append(
             [
                 game.game_id,
                 rnd.round_no,
@@ -119,46 +122,52 @@ def _write_game(con, series_id, game, patch) -> None:
                 rnd.round_end,
                 rnd.winner_team_id,
                 plant,
-            ],
+            ]
         )
-        for team in rnd.teams:
-            con.execute(
-                "INSERT INTO round_teams VALUES (?, ?, ?, ?, ?, ?, ?)",
-                [
-                    game.game_id,
-                    rnd.round_no,
-                    team["team_id"],
-                    team["side"],
-                    team["loadout_value"],
-                    classify_round(rnd.round_no, team["loadout_value"]),
-                    team["team_id"] == rnd.winner_team_id,
-                ],
-            )
-        for holder in rnd.holders:
-            con.execute(
-                "INSERT INTO weapon_state VALUES (?, ?, ?, ?, ?, ?, ?)",
-                [
-                    game.game_id,
-                    rnd.round_no,
-                    holder["player_id"],
-                    holder["team_id"],
-                    holder["has_operator"],
-                    holder["x"],
-                    holder["y"],
-                ],
-            )
+        teams += [
+            [
+                game.game_id,
+                rnd.round_no,
+                t["team_id"],
+                t["side"],
+                t["loadout_value"],
+                classify_round(rnd.round_no, t["loadout_value"]),
+                t["team_id"] == rnd.winner_team_id,
+            ]
+            for t in rnd.teams
+        ]
+        holders += [
+            [
+                game.game_id,
+                rnd.round_no,
+                h["player_id"],
+                h["team_id"],
+                h["has_operator"],
+                h["x"],
+                h["y"],
+            ]
+            for h in rnd.holders
+        ]
+    _insert_many(con, "INSERT INTO rounds VALUES (?, ?, ?, ?, ?, ?, ?, ?)", rounds)
+    _insert_many(con, "INSERT INTO round_teams VALUES (?, ?, ?, ?, ?, ?, ?)", teams)
+    _insert_many(con, "INSERT INTO weapon_state VALUES (?, ?, ?, ?, ?, ?, ?)", holders)
+
+
+def _insert_many(con, sql: str, rows: list[list]) -> None:
+    if rows:
+        con.executemany(sql, rows)
 
 
 def _write_engagements(con, game) -> None:
     live = {r.round_no: r.live_start for r in game.rounds.values() if r.live_start}
+    rows = []
     for e in game.engagements:
         start = live.get(e["round_no"])
-        if start is None or e["round_no"] not in game.rounds:
+        if start is None:
             continue
         ax, ay = e["attacker_pos"] or (None, None)
         vx, vy = e["victim_pos"] or (None, None)
-        con.execute(
-            "INSERT INTO engagements VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)",
+        rows.append(
             [
                 game.game_id,
                 e["round_no"],
@@ -172,16 +181,18 @@ def _write_engagements(con, game) -> None:
                 ay,
                 vx,
                 vy,
-            ],
+            ]
         )
+    _insert_many(
+        con, "INSERT INTO engagements VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)", rows
+    )
 
 
 def _write_casts(con, parsed: ParsedSeries) -> None:
     for gid, flag in parsed.low_rate.items():
         con.execute("UPDATE games SET low_rate = ? WHERE game_id = ?", [flag, gid])
-    if not parsed.casts:
-        return
-    con.executemany(
+    _insert_many(
+        con,
         "INSERT INTO casts (game_id, round_no, player_id, team_id, side, agent, ability, category, "
         "x, y, t_s, quality) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [[r[k] for k in CAST_COLUMNS] for r in parsed.casts],
