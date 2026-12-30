@@ -47,7 +47,7 @@ def recompute(series, team_id, map_name, side, category, zone, zones, catalog):
     games, rolled = {}, set()
     game = rnd = None
     possible, hit = set(), set()
-    for _, ev in iter_events(series.feed):
+    for env, ev in iter_events(series.feed):
         kind = ev["type"]
         if kind == "series-started-game":
             game = ev["target"]["id"]
@@ -63,7 +63,7 @@ def recompute(series, team_id, map_name, side, category, zone, zones, catalog):
             if state is None:
                 continue
             games[game]["map"] = state["map"]["name"]
-            games[game]["live"][rnd] = ev["occurredAt"]
+            games[game]["live"][rnd] = env["occurredAt"]
             for t in state["teams"]:
                 if t["id"] == team_id and t["side"] == side:
                     agents = {(p.get("character") or {}).get("id") for p in t["players"]}
