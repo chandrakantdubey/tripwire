@@ -1,0 +1,91 @@
+# Suggested responses. Each rule fires when the data meets min_rounds and min_rate.
+# The data has no lineups, so every suggestion is generic.
+rules:
+  - id: placeable-defender-forward
+    category: placeable
+    side: defender
+    role: forward
+    min_rounds: 8
+    min_rate: 0.4
+    suggestion: Clear the forward trap spot with a recon or a flash before the team commits to that lane.
+    caveat: Cast position is where the player stood, not where the device sits.
+  - id: placeable-defender-middle
+    category: placeable
+    side: defender
+    role: middle
+    min_rounds: 8
+    min_rate: 0.4
+    suggestion: Take mid with a fast, spread-out entry so the trap triggers on one player and the rest trade.
+    caveat: Cast position is where the player stood, not where the device sits.
+  - id: placeable-defender-home
+    category: placeable
+    side: defender
+    role: home
+    min_rounds: 8
+    min_rate: 0.5
+    suggestion: Plan a late execute that spends their devices first, with utility used to destroy or blind them.
+    caveat: Devices near spawn are often a fallback, so check if the habit holds on later rounds.
+  - id: placeable-attacker-forward
+    category: placeable
+    side: attacker
+    role: forward
+    min_rounds: 8
+    min_rate: 0.4
+    suggestion: Expect an early device on the approach to their spawn. Hold angles that cover that area before moving through.
+    caveat: Cast position is where the player stood, not where the device sits.
+  - id: placeable-attacker-home
+    category: placeable
+    side: attacker
+    role: home
+    min_rounds: 8
+    min_rate: 0.4
+    suggestion: Their devices cover their own spawn side, so a fast contest of mid is less likely to meet them.
+    caveat: Sample counts rounds with a device agent, not every round.
+  - id: recon-defender-forward
+    category: recon
+    side: defender
+    role: forward
+    min_rounds: 8
+    min_rate: 0.5
+    suggestion: Deny the recon with smokes or a flash on the usual angle, or bait it with a quiet fake.
+    caveat: Aim direction and landing are not in the data.
+  - id: recon-attacker-middle
+    category: recon
+    side: attacker
+    role: middle
+    min_rounds: 8
+    min_rate: 0.5
+    suggestion: Hold off early contact in the middle and use off-angles when the recon fires.
+    caveat: Aim direction and landing are not in the data.
+  - id: smoke-attacker-forward
+    category: smoke
+    side: attacker
+    role: forward
+    min_rounds: 8
+    min_rate: 0.5
+    suggestion: Prepare utility to clear the smoked area, then trade the first player through.
+    caveat: Landing is estimated from cast position, so the smoke may land elsewhere.
+  - id: smoke-defender-home
+    category: smoke
+    side: defender
+    role: home
+    min_rounds: 8
+    min_rate: 0.5
+    suggestion: Expect a smoke on their own side and prepare a delay, then force a post-smoke fight.
+    caveat: Landing is estimated from cast position, so the smoke may land elsewhere.
+  - id: flash-attacker-middle
+    category: flash
+    side: attacker
+    role: middle
+    min_rounds: 8
+    min_rate: 0.5
+    suggestion: Pre-position behind cover so their flash leads to a trade instead of a lost duel.
+    caveat: Aim direction and landing are not in the data.
+  - id: stall-defender-forward
+    category: stall
+    side: defender
+    role: forward
+    min_rounds: 8
+    min_rate: 0.5
+    suggestion: Bring a clearing ability or wait the stall out before moving, and avoid an early rush.
+    caveat: Time the stall lasts is not in the data.

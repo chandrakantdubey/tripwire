@@ -5,7 +5,7 @@ from tripwire.etl.db import connect
 TEAM, OPPONENT, GAME, MAP = "10", "20", "g1", "lotus"
 
 
-def make_db():
+def make_db(rounds: int = 10):
     con = connect(":memory:")
     con.execute("INSERT INTO series VALUES ('s1', 'Event', 'Swiss', '2025-03-01')")
     con.execute("INSERT INTO teams VALUES ('10', 'Alpha'), ('20', 'Beta')")
@@ -25,10 +25,11 @@ def make_db():
         "INSERT INTO players VALUES ('g1', 'p1', 'cy', '10', 'cypher'), "
         "('g1', 'p2', 'jt', '10', 'jett'), ('g1', 'q1', 'xx', '20', 'sova')"
     )
-    for n in range(1, 11):
-        side = "attacker" if n <= 5 else "defender"
-        other = "defender" if n <= 5 else "attacker"
-        winner = "10" if n <= 6 else "20"
+    half = rounds // 2
+    for n in range(1, rounds + 1):
+        side = "attacker" if n <= half else "defender"
+        other = "defender" if n <= half else "attacker"
+        winner = "10" if n <= rounds * 0.6 else "20"
         con.execute(
             "INSERT INTO rounds VALUES ('g1', ?, 's1', NULL, '2025-03-01 10:00:00', NULL, ?, NULL)",
             [n, winner],
@@ -54,8 +55,9 @@ def add_cast(
     team="10",
     x=1000.0,
     y=1000.0,
+    half=5,
 ):
-    side = "attacker" if rnd <= 5 else "defender"
+    side = "attacker" if rnd <= half else "defender"
     con.execute(
         "INSERT INTO casts VALUES ('g1', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ok', ?)",
         [rnd, player, team, side, agent, ability, category, x, y, t_s, zone],
