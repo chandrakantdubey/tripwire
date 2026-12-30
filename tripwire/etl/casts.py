@@ -6,9 +6,9 @@ from statistics import median
 from typing import Any
 
 import orjson
-import zstandard
 
 from tripwire.catalog import Catalog
+from tripwire.etl.feed import read_lines
 from tripwire.etl.parser import GameBuilder, RoundBuilder, parse_time
 
 USABLE_QUALITIES = frozenset({"ok", "missing_after", "missing_before"})
@@ -16,16 +16,8 @@ LOW_RATE_INTERVAL_MS = 600
 
 
 def read_supplement(path: Path) -> Iterator[dict[str, Any]]:
-    with open(path, "rb") as raw, zstandard.ZstdDecompressor().stream_reader(raw) as reader:
-        buffer = b""
-        while chunk := reader.read(1 << 20):
-            buffer += chunk
-            *lines, buffer = buffer.split(b"\n")
-            for line in lines:
-                if line:
-                    yield orjson.loads(line)
-        if buffer.strip():
-            yield orjson.loads(buffer)
+    for line in read_lines(path):
+        yield orjson.loads(line)
 
 
 def cast_position(record: dict[str, Any]) -> tuple[float, float] | None:

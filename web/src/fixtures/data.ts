@@ -204,7 +204,7 @@ export function briefFixture(teamId: string, side: 'attacker' | 'defender'): Bri
         rule: 'placeable-attacker-forward',
         text: 'Expect an early device on the approach to their spawn. Hold angles that cover that area before moving through.',
         caveat: 'Cast position is where the player stood, not where the device sits.',
-        triggered_by: { rounds: 29, rate: 0.73, min_rounds: 8, min_rate: 0.4 },
+        triggered_by: { rounds: 29, rate: 0.73, min_rounds: 8, min_rate: 0.3 },
       },
     },
     {

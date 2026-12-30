@@ -2,7 +2,7 @@ from collections import defaultdict
 
 import duckdb
 
-from tripwire.metrics.zones import assign_zone, fit_zones
+from tripwire.metrics.zones import fit_zones
 
 SPAWN_MIN_ROUNDS = 5
 
@@ -33,23 +33,23 @@ def build_zones(con: duckdb.DuckDBPyConnection) -> None:
                 "INSERT INTO zones VALUES (?, ?, ?, ?, ?, ?)",
                 [name, z.zone, z.cx, z.cy, z.weight, z.label],
             )
-        _assign(con, name, zones)
+        _assign(con, name)
         _build_spawns(con, name)
 
 
-def _assign(con, map_name, zones) -> None:
+def _assign(con, map_name) -> None:
     for table, xcol, ycol, zcol in (
         ("casts", "x", "y", "zone"),
         ("engagements", "attacker_x", "attacker_y", "attacker_zone"),
     ):
-        rows = con.execute(
-            f"SELECT t.rowid, t.{xcol}, t.{ycol} FROM {table} t JOIN games g USING (game_id) "
-            f"WHERE g.map = ? AND t.{xcol} IS NOT NULL",
+        con.execute(
+            f"UPDATE {table} SET {zcol} = a.zone FROM ("
+            f"SELECT t.rowid AS rid, arg_min(z.zone, (t.{xcol} - z.cx) * (t.{xcol} - z.cx) "
+            f"+ (t.{ycol} - z.cy) * (t.{ycol} - z.cy)) AS zone "
+            f"FROM {table} t JOIN games g USING (game_id) JOIN zones z ON z.map = g.map "
+            f"WHERE g.map = ? AND t.{xcol} IS NOT NULL GROUP BY t.rowid) a "
+            f"WHERE {table}.rowid = a.rid",
             [map_name],
-        ).fetchall()
-        con.executemany(
-            f"UPDATE {table} SET {zcol} = ? WHERE rowid = ?",
-            [[assign_zone(zones, x, y), rid] for rid, x, y in rows],
         )
 
 

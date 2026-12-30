@@ -1,36 +1,10 @@
-# Suggested responses. Each rule fires when the data meets min_rounds and min_rate.
-# The data has no lineups, so every suggestion is generic.
 rules:
-  - id: placeable-defender-forward
-    category: placeable
-    side: defender
-    role: forward
-    min_rounds: 8
-    min_rate: 0.4
-    suggestion: Clear the forward trap spot with a recon or a flash before the team commits to that lane.
-    caveat: Cast position is where the player stood, not where the device sits.
-  - id: placeable-defender-middle
-    category: placeable
-    side: defender
-    role: middle
-    min_rounds: 8
-    min_rate: 0.4
-    suggestion: Take mid with a fast, spread-out entry so the trap triggers on one player and the rest trade.
-    caveat: Cast position is where the player stood, not where the device sits.
-  - id: placeable-defender-home
-    category: placeable
-    side: defender
-    role: home
-    min_rounds: 8
-    min_rate: 0.5
-    suggestion: Plan a late execute that spends their devices first, with utility used to destroy or blind them.
-    caveat: Devices near spawn are often a fallback, so check if the habit holds on later rounds.
   - id: placeable-attacker-forward
     category: placeable
     side: attacker
     role: forward
     min_rounds: 8
-    min_rate: 0.4
+    min_rate: 0.3
     suggestion: Expect an early device on the approach to their spawn. Hold angles that cover that area before moving through.
     caveat: Cast position is where the player stood, not where the device sits.
   - id: placeable-attacker-home
@@ -38,54 +12,118 @@ rules:
     side: attacker
     role: home
     min_rounds: 8
-    min_rate: 0.4
-    suggestion: Their devices cover their own spawn side, so a fast contest of mid is less likely to meet them.
-    caveat: Sample counts rounds with a device agent, not every round.
-  - id: recon-defender-forward
-    category: recon
+    min_rate: 0.3
+    suggestion: Their devices are cast from their own side, so a fast contest of the middle is less likely to meet one. Spend recon or a flash to check before the second wave.
+    caveat: Cast position is where the player stood, not where the device sits.
+  - id: placeable-defender-forward
+    category: placeable
     side: defender
     role: forward
     min_rounds: 8
-    min_rate: 0.5
-    suggestion: Deny the recon with smokes or a flash on the usual angle, or bait it with a quiet fake.
+    min_rate: 0.3
+    suggestion: Clear the forward trap spot with a recon or a flash before the team commits to that lane.
+    caveat: Cast position is where the player stood, not where the device sits.
+  - id: placeable-defender-home
+    category: placeable
+    side: defender
+    role: home
+    min_rounds: 8
+    min_rate: 0.3
+    suggestion: Devices set from their spawn side cover the retake and the late round. Plan a late execute that spends their devices first.
+    caveat: Cast position is where the player stood, not where the device sits.
+  - id: recon-attacker-home
+    category: recon
+    side: attacker
+    role: home
+    min_rounds: 8
+    min_rate: 0.3
+    suggestion: Expect a recon early from their spawn side. Delay contact or use off-angles when the recon fires.
     caveat: Aim direction and landing are not in the data.
   - id: recon-attacker-middle
     category: recon
     side: attacker
     role: middle
     min_rounds: 8
-    min_rate: 0.5
+    min_rate: 0.3
     suggestion: Hold off early contact in the middle and use off-angles when the recon fires.
     caveat: Aim direction and landing are not in the data.
-  - id: smoke-attacker-forward
+  - id: recon-defender-home
+    category: recon
+    side: defender
+    role: home
+    min_rounds: 8
+    min_rate: 0.3
+    suggestion: They scan from their spawn side, so the information arrives early. Deny it with smokes or a flash on the usual angle, or bait it with a quiet fake.
+    caveat: Aim direction and landing are not in the data.
+  - id: recon-defender-middle
+    category: recon
+    side: defender
+    role: middle
+    min_rounds: 8
+    min_rate: 0.3
+    suggestion: Take the middle with a smoke or flash first so the recon finds nothing to read.
+    caveat: Aim direction and landing are not in the data.
+  - id: smoke-attacker-home
     category: smoke
     side: attacker
-    role: forward
+    role: home
     min_rounds: 8
-    min_rate: 0.5
-    suggestion: Prepare utility to clear the smoked area, then trade the first player through.
-    caveat: Landing is estimated from cast position, so the smoke may land elsewhere.
+    min_rate: 0.3
+    suggestion: Their smokes are cast early from their own side. Prepare utility to clear the smoked area and trade the first player through.
+    caveat: Landing is not in the data, so the smoke may land elsewhere.
   - id: smoke-defender-home
     category: smoke
     side: defender
     role: home
     min_rounds: 8
-    min_rate: 0.5
-    suggestion: Expect a smoke on their own side and prepare a delay, then force a post-smoke fight.
-    caveat: Landing is estimated from cast position, so the smoke may land elsewhere.
-  - id: flash-attacker-middle
-    category: flash
-    side: attacker
+    min_rate: 0.3
+    suggestion: Expect a smoke on their side early in the round. Prepare a delay, then force a fight after the smoke drops.
+    caveat: Landing is not in the data, so the smoke may land elsewhere.
+  - id: smoke-defender-middle
+    category: smoke
+    side: defender
     role: middle
     min_rounds: 8
-    min_rate: 0.5
-    suggestion: Pre-position behind cover so their flash leads to a trade instead of a lost duel.
+    min_rate: 0.3
+    suggestion: Expect smokes to slow a middle push. Prepare flashes or recon to see through the cover.
+    caveat: Landing is not in the data, so the smoke may land elsewhere.
+  - id: flash-attacker-home
+    category: flash
+    side: attacker
+    role: home
+    min_rounds: 8
+    min_rate: 0.3
+    suggestion: Their flashes come from their spawn side. Pre-position behind cover so a flash leads to a trade instead of a lost duel.
     caveat: Aim direction and landing are not in the data.
-  - id: stall-defender-forward
+  - id: flash-defender-home
+    category: flash
+    side: defender
+    role: home
+    min_rounds: 8
+    min_rate: 0.3
+    suggestion: Their flashes are cast from the back. Avoid the long peek into their home angles and take duels where flashes cannot reach.
+    caveat: Aim direction and landing are not in the data.
+  - id: stall-attacker-home
+    category: stall
+    side: attacker
+    role: home
+    min_rounds: 8
+    min_rate: 0.3
+    suggestion: Their stall utility is set from their own side. Bring a clearing ability or wait it out before moving, and avoid an early rush into it.
+    caveat: Time the stall lasts is not in the data.
+  - id: stall-defender-home
     category: stall
     side: defender
-    role: forward
+    role: home
     min_rounds: 8
-    min_rate: 0.5
-    suggestion: Bring a clearing ability or wait the stall out before moving, and avoid an early rush.
+    min_rate: 0.3
+    suggestion: They set stall utility from their spawn side. Delay the execute until it is spent, and avoid a rush into it.
+    caveat: Time the stall lasts is not in the data.
+  - id: stall-defender-middle
+    category: stall
+    side: defender
+    role: middle
+    min_rounds: 8
+    min_rate: 0.3
+    suggestion: Expect stall utility in the middle. Use a clearing ability or wait for it to expire before pushing through.
     caveat: Time the stall lasts is not in the data.

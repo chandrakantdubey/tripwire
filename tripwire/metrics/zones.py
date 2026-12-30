@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from math import hypot
 
 CELL_CM = 300
-ZONE_RADIUS_CM = 900
+ZONE_RADIUS_CM = 1500
 
 
 @dataclass(frozen=True)

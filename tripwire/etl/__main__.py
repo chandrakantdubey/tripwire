@@ -43,6 +43,12 @@ def cmd_load(args: argparse.Namespace) -> None:
     print(f"{len(series) - len(todo)} series already loaded, {len(todo)} loaded now")
 
 
+def cmd_zones(args: argparse.Namespace) -> None:
+    con = connect(args.db)
+    build_zones(con)
+    print(con.execute("SELECT count(*) FROM zones").fetchone()[0], "zones")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="tripwire.etl")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -55,8 +61,11 @@ def main() -> None:
             p.add_argument("--db", type=Path, default=DEFAULT_DB)
             p.add_argument("--workers", type=int, default=3)
             p.add_argument("--force", action="store_true")
+    zones = sub.add_parser("zones")
+    zones.add_argument("--db", type=Path, default=DEFAULT_DB)
+    zones.set_defaults(func=cmd_zones)
     args = parser.parse_args()
-    if not args.team and not args.event:
+    if args.command != "zones" and not args.team and not args.event:
         args.team = list(DEFAULT_TEAMS)
     args.func(args)
 

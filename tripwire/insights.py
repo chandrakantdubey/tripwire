@@ -145,6 +145,7 @@ def operator_candidates(con, team_id: str, map_name: str, team: str) -> list[Can
         "n_matches": profile["n_matches"],
         "n_events": profile["n_rounds_with_operator"],
         "evidence": {"type": "operator", "team_id": team_id, "map": map_name},
+        "response": None,
     }
     out = []
     full = profile["buy_rate"]["full"]

@@ -19,7 +19,7 @@ The data has no landing position for abilities. Maps show where the caster stood
 
 ## Zones
 
-Cast and engagement positions are binned on a 300 cm grid per map. Cells are clustered in descending order of density: the heaviest unassigned cell becomes a zone seed and takes every unassigned cell within 900 cm. The zone centre is the weighted mean of its cells. A point belongs to the nearest zone centre. The procedure is deterministic.
+Cast and engagement positions are binned on a 300 cm grid per map. Cells are clustered in descending order of density: the heaviest unassigned cell becomes a zone seed and takes every unassigned cell within 1,500 cm. The zone centre is the weighted mean of its cells. A point belongs to the nearest zone centre. The procedure is deterministic.
 
 A zone has a role relative to a team's spawn. Position along the line from the team's spawn to the opposing spawn is split in thirds: home, middle, forward. Spawns are the median starting positions at live start.
 
