@@ -178,3 +178,48 @@ def _first_engagements(con, team_id, map_name, side) -> list[dict]:
             }
         )
     return out
+
+
+def operator_evidence(
+    con: duckdb.DuckDBPyConnection,
+    team_id: str,
+    map_name: str | None = None,
+    side: str | None = None,
+    player_id: str | None = None,
+    round_type: str | None = None,
+    limit: int = 500,
+) -> list[dict]:
+    scope, params = _scope(map_name, side)
+    extra = ""
+    if player_id:
+        extra += " AND w.player_id = ?"
+        params.append(player_id)
+    if round_type:
+        extra += " AND rt.round_type = ?"
+        params.append(round_type)
+    rows = con.execute(
+        "SELECT s.series_id, s.event, s.scheduled_start, rt.game_id, rt.round_no, rt.side, "
+        "rt.round_type, string_agg(p.name, ', ' ORDER BY p.name), "
+        "any_value(rt.won) "
+        "FROM weapon_state w JOIN round_teams rt ON rt.game_id = w.game_id "
+        "AND rt.round_no = w.round_no AND rt.team_id = w.team_id "
+        "JOIN players p ON p.game_id = w.game_id AND p.player_id = w.player_id "
+        "JOIN games g ON g.game_id = w.game_id JOIN series s ON s.series_id = g.series_id "
+        f"WHERE w.has_operator AND w.team_id = ?{scope}{extra} "
+        f"GROUP BY 1, 2, 3, 4, 5, 6, 7 ORDER BY 3, 5 LIMIT {int(limit)}",
+        [team_id, *params],
+    ).fetchall()
+    return [
+        {
+            "series_id": sid,
+            "event": event,
+            "date": str(start)[:10],
+            "game_id": game,
+            "round": rnd,
+            "side": sd,
+            "round_type": rtype,
+            "holder": holder,
+            "result": "won" if won else "lost",
+        }
+        for sid, event, start, game, rnd, sd, rtype, holder, won in rows
+    ]

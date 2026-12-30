@@ -5,8 +5,8 @@ from tripwire.etl.db import connect
 TEAM, OPPONENT, GAME, MAP = "10", "20", "g1", "lotus"
 
 
-def make_db(rounds: int = 10):
-    con = connect(":memory:")
+def make_db(rounds: int = 10, path: str = ":memory:"):
+    con = connect(path)
     con.execute("INSERT INTO series VALUES ('s1', 'Event', 'Swiss', '2025-03-01')")
     con.execute("INSERT INTO teams VALUES ('10', 'Alpha'), ('20', 'Beta')")
     con.execute(
