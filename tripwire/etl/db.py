@@ -3,6 +3,7 @@ from pathlib import Path
 
 import duckdb
 
+from tripwire.catalog import Catalog
 from tripwire.etl.casts import build_casts, read_supplement
 from tripwire.etl.parser import ParsedSeries
 from tripwire.etl.round_type import classify_round
@@ -164,12 +165,12 @@ def _write_engagements(con, game) -> None:
 
 def _write_casts(con, series: Series, parsed: ParsedSeries) -> None:
     games = {g.game_id: g for g in parsed.games}
-    rows, low_rate = build_casts(read_supplement(series.supplement), games)
+    rows, low_rate = build_casts(read_supplement(series.supplement), games, Catalog.load())
     for gid, flag in low_rate.items():
         con.execute("UPDATE games SET low_rate = ? WHERE game_id = ?", [flag, gid])
     con.executemany(
-        "INSERT INTO casts (game_id, round_no, player_id, team_id, side, agent, ability, x, y, "
-        "t_s, quality) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO casts (game_id, round_no, player_id, team_id, side, agent, ability, category, "
+        "x, y, t_s, quality) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [
             [
                 r["game_id"],

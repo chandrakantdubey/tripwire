@@ -1,0 +1,371 @@
+# Ability categories from two independent classification passes.
+# Entries with a note were disputed between the passes.
+
+astra:
+  "cosmic-divide":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Astra
+  "gravity-well":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Astra
+  "nebula-dissipate":
+    category: smoke
+    source: https://valorant.fandom.com/wiki/Astra
+  "nova-pulse":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Astra
+  "stars":
+    category: other
+    source: https://valorant.fandom.com/wiki/Astra
+breach:
+  "aftershock":
+    category: damage
+    source: https://valorant.fandom.com/wiki/Breach
+  "fault-line":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Breach
+  "flashpoint":
+    category: flash
+    source: https://valorant.fandom.com/wiki/Breach
+  "rolling-thunder":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Breach
+brimstone:
+  "incendiary":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Brimstone
+  "orbital-strike":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Brimstone
+  "sky-smoke":
+    category: smoke
+    source: https://valorant.fandom.com/wiki/Brimstone
+  "stim-beacon":
+    category: support
+    source: https://valorant.fandom.com/wiki/Brimstone
+chamber:
+  "headhunter":
+    category: damage
+    source: https://valorant.fandom.com/wiki/Chamber
+  "rendezvous":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Chamber
+  "tour-de-force":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Chamber
+  "trademark":
+    category: placeable
+    source: https://valorant.fandom.com/wiki/Chamber
+clove:
+  "meddle":
+    category: damage
+    source: https://valorant.fandom.com/wiki/Clove
+    note: "Applies a health-decay effect to the enemy; treated as damage"
+  "not-dead-yet":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Clove
+  "pick-me-up":
+    category: support
+    source: https://valorant.fandom.com/wiki/Clove
+  "ruse":
+    category: smoke
+    source: https://valorant.fandom.com/wiki/Clove
+cypher:
+  "cyber-cage":
+    category: smoke
+    source: https://valorant.fandom.com/wiki/Cypher
+  "neural-theft":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Cypher
+    note: "Cypher's ultimate; the ultimate category takes precedence"
+  "spycam":
+    category: placeable
+    source: https://valorant.fandom.com/wiki/Cypher
+  "trapwire":
+    category: placeable
+    source: https://valorant.fandom.com/wiki/Cypher
+deadlock:
+  "annihilation":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Deadlock
+  "barrier-mesh":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Deadlock
+  "gravnet":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Deadlock
+  "sonic-sensor":
+    category: placeable
+    source: https://valorant.fandom.com/wiki/Deadlock
+fade:
+  "haunt":
+    category: recon
+    source: https://valorant.fandom.com/wiki/Fade
+  "nightfall":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Fade
+  "prowler":
+    category: recon
+    source: https://valorant.fandom.com/wiki/Fade
+  "seize":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Fade
+gekko:
+  "dizzy":
+    category: flash
+    source: https://valorant.fandom.com/wiki/Gekko
+  "mosh-pit":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Gekko
+  "thrash":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Gekko
+  "wingman":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Gekko
+    note: "Wingman concusses enemies and plants or defuses; the concuss is the combat use"
+harbor:
+  "cascade":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Harbor
+  "cove":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Harbor
+    note: "Cove is a bullet-blocking shield bubble and does not block vision"
+  "high-tide":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Harbor
+  "reckoning":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Harbor
+  "storm-surge":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Harbor
+iso:
+  "contingency":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Iso
+  "double-tap":
+    category: support
+    source: https://valorant.fandom.com/wiki/Iso
+    note: "Grants a shield on kills; treated as support"
+  "kill-contract":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Iso
+  "undercut":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Iso
+jett:
+  "blade-storm":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Jett
+  "cloudburst":
+    category: smoke
+    source: https://valorant.fandom.com/wiki/Jett
+  "tailwind":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Jett
+  "updraft":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Jett
+kay/o:
+  "flash-drive":
+    category: flash
+    source: https://valorant.fandom.com/wiki/KAY/O
+  "frag-ment":
+    category: damage
+    source: https://valorant.fandom.com/wiki/KAY/O
+  "null-cmd":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/KAY/O
+  "zero-point":
+    category: stall
+    source: https://valorant.fandom.com/wiki/KAY/O
+    note: "Suppresses enemy abilities in an area"
+killjoy:
+  "alarmbot":
+    category: placeable
+    source: https://valorant.fandom.com/wiki/Killjoy
+  "lockdown":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Killjoy
+  "nanoswarm":
+    category: placeable
+    source: https://valorant.fandom.com/wiki/Killjoy
+  "turret":
+    category: placeable
+    source: https://valorant.fandom.com/wiki/Killjoy
+neon:
+  "fast-lane":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Neon
+  "high-gear":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Neon
+  "overdrive":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Neon
+  "relay-bolt":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Neon
+omen:
+  "dark-cover":
+    category: smoke
+    source: https://valorant.fandom.com/wiki/Omen
+  "from-the-shadows":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Omen
+  "paranoia":
+    category: flash
+    source: https://valorant.fandom.com/wiki/Omen
+  "shrouded-step":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Omen
+phoenix:
+  "blaze":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Phoenix
+  "curveball":
+    category: flash
+    source: https://valorant.fandom.com/wiki/Phoenix
+  "hot-hands":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Phoenix
+  "run-it-back":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Phoenix
+raze:
+  "blast-pack":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Raze
+  "boom-bot":
+    category: damage
+    source: https://valorant.fandom.com/wiki/Raze
+  "paint-shells":
+    category: damage
+    source: https://valorant.fandom.com/wiki/Raze
+  "showstopper":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Raze
+reyna:
+  "devour":
+    category: support
+    source: https://valorant.fandom.com/wiki/Reyna
+  "dismiss":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Reyna
+  "empress":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Reyna
+  "leer":
+    category: flash
+    source: https://valorant.fandom.com/wiki/Reyna
+sage:
+  "barrier-orb":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Sage
+  "healing-orb":
+    category: support
+    source: https://valorant.fandom.com/wiki/Sage
+  "resurrection":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Sage
+    note: "Sage's ultimate; the ultimate category takes precedence"
+  "slow-orb":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Sage
+skye:
+  "guiding-light":
+    category: flash
+    source: https://valorant.fandom.com/wiki/Skye
+  "regrowth":
+    category: support
+    source: https://valorant.fandom.com/wiki/Skye
+  "seekers":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Skye
+  "trailblazer":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Skye
+    note: "Concusses on contact"
+sova:
+  "hunter's-fury":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Sova
+  "owl-drone":
+    category: recon
+    source: https://valorant.fandom.com/wiki/Sova
+  "recon-bolt":
+    category: recon
+    source: https://valorant.fandom.com/wiki/Sova
+  "shock-bolt":
+    category: damage
+    source: https://valorant.fandom.com/wiki/Sova
+tejo:
+  "armageddon":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Tejo
+  "guided-salvo":
+    category: damage
+    source: https://valorant.fandom.com/wiki/Tejo
+  "special-delivery":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Tejo
+  "stealth-drone":
+    category: recon
+    source: https://valorant.fandom.com/wiki/Tejo
+viper:
+  "poison-cloud":
+    category: smoke
+    source: https://valorant.fandom.com/wiki/Viper
+    note: "Vision-blocking gas; the emitter is re-collectable"
+  "snake-bite":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Viper
+  "toxic-screen":
+    category: smoke
+    source: https://valorant.fandom.com/wiki/Viper
+    note: "Vision-blocking gas wall"
+  "viper's-pit":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Viper
+vyse:
+  "arc-rose":
+    category: flash
+    source: https://valorant.fandom.com/wiki/Vyse
+  "razorvine":
+    category: placeable
+    source: https://valorant.fandom.com/wiki/Vyse
+  "shear":
+    category: placeable
+    source: https://valorant.fandom.com/wiki/Vyse
+    note: "Placed wall trap, listed as placeable utility in the plan"
+  "steel-garden":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Vyse
+waylay:
+  "convergent-paths":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Waylay
+  "light-speed":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Waylay
+  "refract":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Waylay
+  "saturate":
+    category: stall
+    source: https://valorant.fandom.com/wiki/Waylay
+yoru:
+  "blindside":
+    category: flash
+    source: https://valorant.fandom.com/wiki/Yoru
+  "dimensional-drift":
+    category: ultimate
+    source: https://valorant.fandom.com/wiki/Yoru
+  "fakeout":
+    category: other
+    source: https://valorant.fandom.com/wiki/Yoru
+  "gatecrash":
+    category: mobility
+    source: https://valorant.fandom.com/wiki/Yoru

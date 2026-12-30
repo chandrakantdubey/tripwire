@@ -8,6 +8,7 @@ from typing import Any
 import orjson
 import zstandard
 
+from tripwire.catalog import Catalog
 from tripwire.etl.parser import GameBuilder, RoundBuilder, parse_time
 
 USABLE_QUALITIES = frozenset({"ok", "missing_after", "missing_before"})
@@ -66,8 +67,11 @@ class RoundIndex:
 
 
 def build_casts(
-    records: Iterator[dict[str, Any]], games: dict[str, GameBuilder]
+    records: Iterator[dict[str, Any]],
+    games: dict[str, GameBuilder],
+    catalog: Catalog | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, bool]]:
+    catalog = catalog or Catalog({})
     indexes = {gid: RoundIndex(list(g.rounds.values())) for gid, g in games.items()}
     intervals: dict[str, list[int]] = {gid: [] for gid in games}
     rows: list[dict[str, Any]] = []
@@ -99,6 +103,7 @@ def build_casts(
                 "side": side,
                 "agent": player["agent"],
                 "ability": record["ability"],
+                "category": catalog.category(player["agent"], record["ability"]),
                 "x": position[0],
                 "y": position[1],
                 "t_s": (at - rnd.live_start).total_seconds(),
